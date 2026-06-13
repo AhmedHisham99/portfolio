@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ahmed Hisham — Site Reliability Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0D1117;
+    --bg-raised:#161B22;
+    --text:#C9D1D9;
+    --text-bright:#F0F6FC;
+    --accent:#58A6FF;
+    --green:#3FB950;
+    --muted:#8B949E;
+    --warn:#F0883E;
+    --border:#21262D;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Inter', sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.6;
+    font-size:16px;
+  }
+  a{color:var(--accent);text-decoration:none;}
+  a:hover{color:var(--warn);}
+  :focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+
+  .container{max-width:880px;margin:0 auto;padding:0 24px;}
+
+  /* status bar */
+  .statusbar{
+    position:sticky; top:0; z-index:10;
+    background:rgba(13,17,23,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--border);
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--muted);
+    padding:10px 0;
+  }
+  .statusbar .container{
+    display:flex; justify-content:space-between; align-items:center;
+    flex-wrap:wrap; gap:8px;
+  }
+  .statusbar .domain{color:var(--text-bright); font-weight:500;}
+  .dot{
+    display:inline-block; width:8px; height:8px; border-radius:50%;
+    background:var(--green); margin-right:6px;
+    box-shadow:0 0 0 0 rgba(63,185,80,0.6);
+    animation:pulse 2s infinite;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(63,185,80,0.5);}
+    70%{box-shadow:0 0 0 6px rgba(63,185,80,0);}
+    100%{box-shadow:0 0 0 0 rgba(63,185,80,0);}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .dot{animation:none;}
+    html{scroll-behavior:auto;}
+  }
+
+  /* hero */
+  .hero{padding:80px 0 60px;}
+  .hero .eyebrow{
+    font-family:var(--mono); font-size:13px; color:var(--green);
+    margin-bottom:16px; letter-spacing:0.02em;
+  }
+  .hero h1{
+    font-family:var(--mono);
+    font-size:clamp(32px,6vw,52px);
+    color:var(--text-bright);
+    font-weight:700;
+    letter-spacing:-0.02em;
+    margin-bottom:12px;
+  }
+  .hero .role{
+    font-size:clamp(18px,3vw,22px);
+    color:var(--muted);
+    margin-bottom:24px;
+    font-weight:500;
+  }
+  .hero p.lead{
+    max-width:620px; color:var(--text); font-size:17px;
+  }
+  .hero .links{margin-top:28px; display:flex; gap:20px; flex-wrap:wrap; font-family:var(--mono); font-size:14px;}
+
+  /* sections */
+  section{padding:48px 0; border-top:1px solid var(--border);}
+  .section-label{
+    font-family:var(--mono); font-size:13px; color:var(--accent);
+    margin-bottom:28px;
+  }
+  h2{
+    font-family:var(--mono); color:var(--text-bright);
+    font-size:24px; margin-bottom:8px;
+  }
+
+  /* experience */
+  .job{margin-bottom:36px;}
+  .job:last-child{margin-bottom:0;}
+  .job-header{
+    display:flex; justify-content:space-between; align-items:baseline;
+    flex-wrap:wrap; gap:8px; margin-bottom:6px;
+  }
+  .job-title{font-weight:600; color:var(--text-bright); font-size:17px;}
+  .job-meta{font-family:var(--mono); font-size:13px; color:var(--muted);}
+  .job ul{margin:10px 0 0 0; padding-left:20px; color:var(--text);}
+  .job li{margin-bottom:6px; font-size:15px;}
+
+  /* projects */
+  .projects-grid{display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(260px,1fr));}
+  .card{
+    background:var(--bg-raised);
+    border:1px solid var(--border);
+    border-radius:6px;
+    padding:20px;
+    transition:border-color .2s ease, transform .2s ease;
+  }
+  .card:hover{border-color:var(--accent); transform:translateY(-2px);}
+  .card h3{font-size:16px; color:var(--text-bright); margin-bottom:8px; font-weight:600;}
+  .card p{font-size:14px; color:var(--text); margin-bottom:0;}
+  .card .tags{margin-top:12px; font-family:var(--mono); font-size:12px; color:var(--green);}
+
+  /* skills */
+  .skills-grid{display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(220px,1fr));}
+  .skill-group .label{font-family:var(--mono); font-size:12px; color:var(--muted); margin-bottom:6px; text-transform:uppercase; letter-spacing:0.05em;}
+  .skill-group .items{font-size:14px; color:var(--text);}
+
+  /* footer */
+  footer{
+    padding:40px 0; border-top:1px solid var(--border);
+    font-family:var(--mono); font-size:13px; color:var(--muted);
+    text-align:center;
+  }
+  footer a{color:var(--text);}
+  footer a:hover{color:var(--accent);}
+
+  /* misc */
+  .stat-row{display:flex; gap:32px; flex-wrap:wrap; margin-top:8px;}
+  .stat .num{font-family:var(--mono); font-size:22px; color:var(--green); font-weight:700;}
+  .stat .label{font-size:13px; color:var(--muted);}
+
+  /* animations */
+  .hero h1 .cursor{
+    display:inline-block; width:3px; height:1em; background:var(--green);
+    margin-left:6px; vertical-align:-2px;
+    animation:blink 1s step-end infinite;
+  }
+  @keyframes blink{50%{opacity:0;}}
+
+  .reveal{
+    opacity:0; transform:translateY(24px);
+    transition:opacity .6s ease, transform .6s ease;
+  }
+  .reveal.visible{opacity:1; transform:translateY(0);}
+
+  .card{ opacity:0; transform:translateY(16px); transition:opacity .5s ease, transform .5s ease, border-color .2s ease, transform .2s ease; }
+  .card.visible{opacity:1; transform:translateY(0);}
+  .card:hover{border-color:var(--accent); transform:translateY(-4px);}
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal, .card{opacity:1; transform:none; transition:none;}
+    .hero h1 .cursor{animation:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="statusbar">
+  <div class="container">
+    <span><span class="dot" aria-hidden="true"></span><span class="domain">ahmedhisham.dev</span> — status: operational</span>
+    <span>uptime: 2y+ in production · last deploy: <span style="color:var(--text-bright)">now</span></span>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="container">
+    <div class="eyebrow">// site reliability engineer</div>
+    <h1 id="name">Ahmed Hisham<span class="cursor" aria-hidden="true"></span></h1>
+    <div class="role">SRE & Production Engineering · Cairo, Egypt</div>
+    <p class="lead">
+      I keep critical financial systems running at 99.9%+ uptime — on-call rotations,
+      incident response, and CI/CD automation for Java and legacy Oracle/WebLogic stacks.
+      Background in distributed systems and competitive programming.
+    </p>
+    <div class="links">
+      <a href="mailto:ahmed.hisham.cis@gmail.com">email</a>
+      <a href="https://github.com/AhmedHisham99" target="_blank" rel="noopener">github</a>
+      <a href="https://linkedin.com/in/ahmedhisham2" target="_blank" rel="noopener">linkedin</a>
+    </div>
+    <div class="stat-row">
+      <div class="stat"><div class="num">40%</div><div class="label">fewer recurring incidents</div></div>
+      <div class="stat"><div class="num">50%</div><div class="label">MTTD reduction</div></div>
+      <div class="stat"><div class="num">80%</div><div class="label">less manual release effort</div></div>
+    </div>
+  </div>
+</header>
+
+<section id="experience" class="reveal">
+  <div class="container">
+    <div class="section-label">// experience</div>
+
+    <div class="job">
+      <div class="job-header">
+        <span class="job-title">Software Engineer — SRE & Production Engineering, Allianz</span>
+        <span class="job-meta">Jul 2024 – Present · Cairo</span>
+      </div>
+      <ul>
+        <li>Maintained 99.9%+ uptime for critical financial systems via 24/7 on-call, P1/P2 triage, real-time debugging, and rollback execution.</li>
+        <li>Ran structured RCAs on database contention, CPU spikes, job failures, and integration breakdowns — cut recurring incidents by 40%.</li>
+        <li>Built multi-environment Jenkins CI/CD pipelines for Java apps and Oracle Forms/ADF, automating WebLogic deploys with zero downtime and 80% less manual effort.</li>
+        <li>Built log aggregation and monitoring dashboards across 100+ scheduled jobs — cut MTTD by 50%, MTTR by 35%.</li>
+        <li>Automated repetitive ops work with Python and Bash, removing 70% of manual toil.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-header">
+        <span class="job-title">Software Engineer — Java Backend, Hits Consulting</span>
+        <span class="job-meta">Jun 2023 – Jun 2024 · Cairo</span>
+      </div>
+      <ul>
+        <li>Built and maintained Spring Boot REST APIs for HR systems (onboarding, leave, payroll) serving 200+ users at 99.5% uptime.</li>
+        <li>Added application-level monitoring via Spring Actuator and custom metrics for request rates, errors, and JVM health.</li>
+        <li>Implemented a Jenkins CI pipeline with Maven, cutting integration errors by 60%.</li>
+        <li>Optimized SQL and JPA/Hibernate mappings, improving key endpoint performance by up to 70%.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="reveal">
+  <div class="container">
+    <div class="section-label">// projects</div>
+    <div class="projects-grid">
+
+      <div class="card">
+        <h3>Three-Tier Kubernetes App</h3>
+        <p>PostgreSQL + Node.js/Express + React/nginx on Minikube with reverse proxy and persistent volume claims. Debugged layered routing and container networking.</p>
+        <div class="tags">kubernetes · docker · postgres</div>
+      </div>
+
+      <div class="card">
+        <h3>Cloud-Based Log Monitoring (AWS)</h3>
+        <p>EC2 + CloudWatch + SNS observability stack — sub-2-minute failure detection, automated alerts, recovery validated via simulated crashes.</p>
+        <div class="tags">aws · cloudwatch · observability</div>
+      </div>
+
+      <div class="card">
+        <h3>Prometheus & Grafana Stack</h3>
+        <p>End-to-end monitoring for HTTP endpoints and MySQL with custom dashboards for latency, throughput, error rate, and threshold alerting.</p>
+        <div class="tags">prometheus · grafana · mysql</div>
+      </div>
+
+      <div class="card">
+        <h3>Multi-Tier K8s Deployment</h3>
+        <p>Full-stack Java app (Tomcat, MySQL, Nginx) on a self-managed 4-node cluster. Deployments, Services, ConfigMaps, rolling updates, and horizontal scaling.</p>
+        <div class="tags">kubernetes · java · self-managed</div>
+      </div>
+
+      <div class="card">
+        <h3>CI/CD Pipeline with Jenkins</h3>
+        <p>End-to-end pipeline for a Java app — Git, Maven, and Docker integrated into Jenkins with staged promotion across environments.</p>
+        <div class="tags">jenkins · docker · maven</div>
+      </div>
+
+      <div class="card">
+        <h3>Infrastructure Automation (Ansible)</h3>
+        <p>Playbooks provisioning multi-tier environments (Tomcat, MySQL, Nginx, RabbitMQ, Memcached) with idempotent, repeatable config across nodes.</p>
+        <div class="tags">ansible · automation</div>
+      </div>
+
+      <div class="card">
+        <h3>Scalable Payment Processing API</h3>
+        <p>RESTful API on EC2 with RDS/PostgreSQL backend. CloudWatch metrics, health checks, and automated restart scripts for resilience under load.</p>
+        <div class="tags">aws · rds · resilience</div>
+      </div>
+
+      <div class="card">
+        <h3>Flight Booking Backend</h3>
+        <p>Skyscanner-style REST API in Spring Boot with layered architecture and caching to cut repeated query load and improve response time.</p>
+        <div class="tags">spring boot · caching</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="reveal">
+  <div class="container">
+    <div class="section-label">// stack</div>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <div class="label">Cloud & IaC</div>
+        <div class="items">AWS (EC2, RDS, CloudWatch, S3, IAM), Terraform, AWS CLI</div>
+      </div>
+      <div class="skill-group">
+        <div class="label">Orchestration</div>
+        <div class="items">Kubernetes, Docker, Docker Compose, OpenShift</div>
+      </div>
+      <div class="skill-group">
+        <div class="label">Observability</div>
+        <div class="items">Prometheus, Grafana, CloudWatch, log aggregation, MTTD/MTTR tracking</div>
+      </div>
+      <div class="skill-group">
+        <div class="label">CI/CD & Automation</div>
+        <div class="items">Jenkins, Ansible, multi-env pipelines</div>
+      </div>
+      <div class="skill-group">
+        <div class="label">Languages</div>
+        <div class="items">Java, Python, Bash, PL/SQL</div>
+      </div>
+      <div class="skill-group">
+        <div class="label">Databases</div>
+        <div class="items">PostgreSQL, Oracle, MySQL, replication, backup validation</div>
+      </div>
+      <div class="skill-group">
+        <div class="label">SRE Practices</div>
+        <div class="items">SLO/SLI/error budgets, on-call, RCA, incident management, toil elimination</div>
+      </div>
+      <div class="skill-group">
+        <div class="label">Competitive Programming</div>
+        <div class="items">7th/150 — Africa & Middle East ICPC (2021) · 4th/300+ — Egyptian Programming Competition</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    ahmedhisham.dev · built with care · <a href="mailto:ahmed.hisham.cis@gmail.com">say hello</a>
+  </div>
+</footer>
+
+<script>
+// typing effect on hero title
+(function(){
+  const el = document.getElementById('name');
+  const text = "Ahmed Hisham";
+  const cursor = el.querySelector('.cursor');
+  el.textContent = '';
+  el.appendChild(cursor);
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    el.textContent = text;
+    el.appendChild(cursor);
+    return;
+  }
+  let i = 0;
+  function type(){
+    if(i < text.length){
+      el.insertBefore(document.createTextNode(text[i]), cursor);
+      i++;
+      setTimeout(type, 70);
+    }
+  }
+  type();
+})();
+
+// scroll reveal
+(function(){
+  const targets = document.querySelectorAll('.reveal, .card');
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    targets.forEach(t => t.classList.add('visible'));
+    return;
+  }
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((entry, idx) => {
+      if(entry.isIntersecting){
+        const delay = entry.target.classList.contains('card') ? (idx % 4) * 80 : 0;
+        setTimeout(() => entry.target.classList.add('visible'), delay);
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  targets.forEach(t => obs.observe(t));
+})();
+</script>
+</body>
+</html>
